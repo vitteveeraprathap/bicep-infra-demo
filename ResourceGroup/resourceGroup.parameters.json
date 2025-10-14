@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "westus2"
+    },
+    "resourceGroupName": {
+      "value": "Rg-bicep"
+    },
+    "tags": {
+      "value": {
+        "Name": "",
+        "Application-Owner": "",
+        "SLA-Tier": "",
+        "DR-Tag": "",
+        "Business-Criticality": "",
+        "Environment": "",
+        "Purpose": "",
+        "Department": "",
+        "Cost-Center": "",
+        "Technical-Manager": "",
+        "Application": "",
+        "Data-classification": ""
+      }
+    }
+  }
+}
