@@ -15,7 +15,7 @@ jobs:
 
     env:
       LOCATION: ${{ github.event.inputs.location }}
-      #RG_NAME: rg-application-prd-wus-001
+      #RG_NAME: Rg-bicep
       MG_ID: mg-awz
       LOG_DIR: logs
 
