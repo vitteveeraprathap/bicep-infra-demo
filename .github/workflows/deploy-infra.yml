@@ -1,1 +1,55 @@
 
+name: Deploy Resource Group
+
+on:
+  workflow_dispatch:
+    inputs:
+      location:
+        description: 'Azure location for deployments'
+        required: true
+        default: 'westus2'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      LOCATION: ${{ github.event.inputs.location }}
+      #RG_NAME: rg-application-prd-wus-001
+      MG_ID: mg-awz
+      LOG_DIR: logs
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Upgrade Azure CLI
+        run: |
+          echo "Upgrading Azure CLI to latest version..."
+          sudo apt-get update -y
+          sudo apt-get install -y ca-certificates curl apt-transport-https lsb-release gnupg
+          curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+          az version
+
+
+      - name: Ensure Bicep CLI is installed
+        run: |
+          az bicep install
+          az bicep upgrade
+          az bicep version
+
+      - name: Deploy Resource Group
+        run: |
+          az deployment sub create \
+            --name "resourceGroup-${GITHUB_RUN_ID}" \
+            --location "$LOCATION" \
+            --template-file "ResourceGroup/resourceGroup.bicep" \
+            --parameters @"ResourceGroup/resourceGroup.parameters.json" \
+            --only-show-errors
+
+      
